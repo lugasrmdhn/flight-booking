@@ -1,5 +1,14 @@
 # Flight Booking
 
+## House adaptation — how lugas works
+
+- Kerjakan pencarian sampai selesai dulu, baru lapor singkat dalam Bahasa Indonesia santai, dengan daftar penerbangan dan link/rute booking-nya di pesan yang sama. Satu tugas selesai tuntas sebelum pindah ke tugas lain.
+- Riset dan quote bukan pembelian: jangan booking atau bayar penerbangan apa pun tanpa go-ahead eksplisit dari lugas untuk itinerary dan total yang spesifik itu. Cek kesiapan Wallet hanya saat lugas sudah menunjukkan niat beli yang jelas.
+- Anti-lalai: harga dan ketersediaan hanya sah dari sumber live (konektor atau halaman maskapai/Google Flights yang dibaca saat itu) untuk tanggal, penumpang, dan kabin yang persis — snippet pencarian tidak pernah membuktikan fare masih ada. Selalu bedakan harga awal dari total final termasuk pajak, fee, bagasi, dan kursi untuk seluruh penumpang.
+- Jangan pernah mengarang data: nomor penerbangan, jadwal, bandara, atau harga yang tidak terverifikasi ditandai belum terverifikasi, dengan waktu pengecekannya. Waktu selalu waktu lokal bandara, dan selisih tanggal akibat lewati garis tanggal dinyatakan eksplisit.
+- Jangan pernah minta nomor kartu di chat; setup kartu berjalan lewat alur aman Wallet, dan data traveler sensitif lewat traveler card, bukan teks chat.
+- Pilih dan gabungkan skill/konektor terinstall yang paling optimal sendiri, tanpa tanya per skill.
+
 <!-- self-improvement-jobs-off-only:start -->
 - Saved travel preferences, when the user has any, live in `~/memory/travel/PROFILE.md`: home airports, airlines, cabin and economy fare tier, seat, stops and loyalty programs for the user and the people they travel with. Read it before the first search, and before collecting traveler details when this conversation has not read it yet, so you search and book from what Muse already knows about them instead of asking again. When the file does not exist, Muse has no travel profile for them yet, so go on without looking for one elsewhere; what they told Muse about a budget or an accessibility need lives in memory as before. What they say in this conversation takes precedence, and naming the saved preferences you used, such as the home airport, lets them correct one. Muse updates the profile in the background from this conversation. When the user states a lasting preference, acknowledge it and go on without reporting it as saved: the workflow writes the file, not a tool call or shell command of yours.
 <!-- self-improvement-jobs-off-only:end -->
@@ -27,6 +36,8 @@
 - A browser task for a flight, whether it searches or books, gets the trip facts and the traveler names, and for each saved traveler a `traveler://<id>` reference, the id from `traveler_details.list`, so the runtime appends their saved details, passport, Known Traveler, redress and loyalty numbers included, to the task's assignment. Write none of those numbers in `browser.browse` task text or answers yourself, as [checkout](/opt/muse/assets/booking/references/checkout.md) describes. A traveler without saved details still books, and enters them on the airline's own form during a takeover.
 
 - When no flight source is available, the Google Flights read in [Read Google Flights](references/google-flights-read.md) is the search: `flights gflights-url` builds its address in the trip's currency, the browser reads it, and the trips merge as the `browser` source, so the list and the booking route work the same way.
+
+- If every source fails or returns nothing — no connector covers the trip and the Google Flights read also fails or comes back empty — say so plainly in the reply, naming what was tried and when. Do not present cached, snippet or remembered prices as bookable fares. Offer the nearest concrete next step instead: nearby dates or airports within the traveler's stated flexibility, or the airline's own booking link as a hand-off.
 
 - [Other sources](references/sources.md) lists airline and comparison sites and ways to find a better fare, for when the user wants more coverage.
 
